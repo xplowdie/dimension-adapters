@@ -60,7 +60,7 @@ const fetch = async (options: FetchOptions) => {
 
   const dailySupplySideRevenue = lenderShare.clone(1, 'Assets Yields To Lenders')
 
-  const buybackShare = options.startTimestamp >= BUYBACK_CUT_TIMESTAMP ? VKA_BUYBACK_SHARE_AFTER_CUT : VKA_BUYBACK_SHARE
+  const buybackShare = options.endTimestamp > BUYBACK_CUT_TIMESTAMP ? VKA_BUYBACK_SHARE_AFTER_CUT : VKA_BUYBACK_SHARE
   const dailyHoldersRevenue = dailyRevenue.clone(VKA_STAKERS_SHARE, METRIC.STAKING_REWARDS)
   dailyHoldersRevenue.addBalances(dailyRevenue.clone(buybackShare), METRIC.TOKEN_BUY_BACK)
   const dailyProtocolRevenue = dailyRevenue.clone(1 - VKA_STAKERS_SHARE - buybackShare)
